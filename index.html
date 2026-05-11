@@ -49,6 +49,18 @@ let activeSeoControllers = [], activeCategoryControllers = [];
 
 function log(msg){const el=document.getElementById("log");if(!el)return;el.textContent+=`[${new Date().toLocaleTimeString()}] ${msg}\n`;el.scrollTop=el.scrollHeight;}
 function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+function trimRowsByColumnA(rows){
+  let last = 0;
+
+  for(let i = rows.length - 1; i >= 0; i--){
+    if(String(rows[i]?.[0] || "").trim()){
+      last = i;
+      break;
+    }
+  }
+
+  return rows.slice(0, last + 1);
+}
 function setRunning(kind,isRunning){
   if(kind==='seo'){document.getElementById('startSeoBtn').disabled=isRunning;document.getElementById('stopSeoBtn').disabled=!isRunning;}
   if(kind==='category'){document.getElementById('startCategoryBtn').disabled=isRunning;document.getElementById('stopCategoryBtn').disabled=!isRunning;}
